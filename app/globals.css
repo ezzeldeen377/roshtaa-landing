@@ -1,26 +1,273 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand Colors — Sampled directly from Roshtaa design */
+  --color-brand-blue-dark: #0724c8;
+  --color-brand-blue: #0a2ce1;
+  --color-brand-blue-bright: #1236eb;
+  --color-brand-icon-blue: #1834d3;
+
+  --color-brand-lime: #d6fa41;
+  --color-brand-lime-btn: #d4f83d;
+  --color-brand-lime-blob: #dbfb4a;
+
+  --color-ink-navy: #050656;
+  --color-ink-muted: #4e5378;
+
+  --color-bg-page: #fcfcfe;
+  --color-surface-card: #f8f9fe;
+  --color-surface-card-border: #eceefa;
+  --color-surface-blob: #eef0fd;
+  --color-surface-cta: #ebeaf8;
+
+  --color-footer-bg: #232227;
+  --color-footer-divider: #3a3940;
+
+  /* Fonts */
+  --font-sans: var(--font-cairo), "Cairo", system-ui, sans-serif;
+  --font-brand: var(--font-brand), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fcfcfe;
+  color: #050656;
+  font-family: var(--font-cairo), "Cairo", system-ui, sans-serif;
+}
+
+.font-brand {
+  font-family: var(--font-brand), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* Custom card elevation matching the soft lavender-tinted shadow in the design */
+.roshtaa-card {
+  background-color: #f8f9fe;
+  border: 1px solid #eceefa;
+  box-shadow: 0 10px 30px -12px rgba(10, 44, 225, 0.08),
+    0 2px 6px rgba(10, 44, 225, 0.03);
+}
+
+.roshtaa-lime-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: #d6fa41;
+  color: #050656;
+  box-shadow: 0 10px 24px -8px rgba(214, 250, 65, 0.55);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.roshtaa-lime-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  transform: translateX(120%);
+  transition: transform 550ms ease;
+  pointer-events: none;
+}
+
+.roshtaa-lime-btn:hover {
+  background-color: #dcfb58;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(214, 250, 65, 0.72);
+}
+
+.roshtaa-lime-btn:hover::after {
+  transform: translateX(-120%);
+}
+
+.roshtaa-lime-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Landing Page Entrance & Ambient Keyframe Animations
+   ========================================================= */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes doctorRise {
+  from {
+    opacity: 0;
+    transform: translateY(38px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes blobBreath {
+  0%,
+  100% {
+    transform: rotate(-18deg) scale(1);
+  }
+  50% {
+    transform: rotate(-16deg) scale(1.035);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(-5deg);
+  }
+}
+
+@keyframes sparkPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes phoneFloat {
+  0%,
+  100% {
+    transform: rotate(-11deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-9.5deg) translateY(-9px);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.12);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes swooshDraw {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-nav-in {
+  animation: navSlideDown 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-doctor-in {
+  animation: doctorRise 900ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-blob-breath {
+  animation: blobBreath 7s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6.5s ease-in-out infinite;
+}
+
+.animate-spark-pulse {
+  animation: sparkPulse 2.8s ease-in-out infinite;
+}
+
+.animate-phone-float {
+  animation: phoneFloat 5.2s ease-in-out infinite;
+}
+
+.animate-phone-float:hover {
+  animation-play-state: paused;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 2.6s ease-in-out infinite;
+}
+
+.animate-swoosh-draw {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: swooshDraw 950ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-nav-in,
+  .animate-hero-up,
+  .animate-doctor-in,
+  .animate-blob-breath,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-spark-pulse,
+  .animate-phone-float,
+  .animate-heartbeat,
+  .animate-swoosh-draw {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
 }
