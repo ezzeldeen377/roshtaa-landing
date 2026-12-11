@@ -1,0 +1,34 @@
+<svg width="64" height="64" viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="roshtaa-lime" x1="4" y1="4" x2="22" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCFC4C" />
+      <stop offset="1" stop-color="#B8F028" />
+    </linearGradient>
+    <linearGradient id="roshtaa-blue" x1="22" y1="4" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E4BFF" />
+      <stop offset="1" stop-color="#0924C7" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M22 36.5C21.2 36.5 20.4 36.1 19.6 35.4C11.4 28.4 4.5 22.3 4.5 14.3C4.5 8.5 8.9 4.2 14.4 4.2C17.8 4.2 20.6 5.9 22 8.4V36.5Z"
+    fill="url(#roshtaa-lime)"
+  />
+  <path
+    d="M22 8.4C23.4 5.9 26.2 4.2 29.6 4.2C35.1 4.2 39.5 8.5 39.5 14.3C39.5 22.3 32.6 28.4 24.4 35.4C23.6 36.1 22.8 36.5 22 36.5V8.4Z"
+    fill="url(#roshtaa-blue)"
+  />
+  <path
+    d="M14.2 7.8C11.1 7.8 8.4 10.1 8.2 13.4"
+    stroke="white"
+    stroke-opacity="0.45"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M6.5 20.5H13.8L16.8 14.2L20.5 26.2L24.2 12.2L27.4 22.8L29.8 20.5H37.5"
+    stroke="#FFFFFF"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
